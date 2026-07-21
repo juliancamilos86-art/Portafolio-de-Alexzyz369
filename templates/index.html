@@ -2,99 +2,352 @@
 
 {% block content %}
 
-  <section class="hero" style="border-top:none;">
-    <div class="eyebrow">{{ profile.availability }}</div>
-    <h1>{{ profile.headline }}</h1>
-    <p class="lead">{{ profile.lead }}</p>
+<!-- ===== HERO SECTION - CINEMÁTICO ===== -->
+<section class="hero" style="border-top:none; position:relative; overflow:hidden;">
+  <!-- Fondo animado -->
+  <div class="hero-bg">
+    <div class="gradient-orb"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
 
+  <div class="hero-content">
+    <div class="badge-group">
+      <span class="badge pulse">
+        <span class="status-dot"></span>
+        {{ profile.availability }}
+      </span>
+      <span class="badge glass">
+        <span class="icon">⚡</span> Disponible para colaborar
+      </span>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="highlight-gradient">{{ profile.headline }}</span>
+    </h1>
+    
+    <p class="hero-lead">{{ profile.lead }}</p>
+
+    <div class="hero-actions">
+      <a href="#proyectos" class="btn-primary">
+        <span>Ver proyectos</span>
+        <svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#contacto" class="btn-secondary">Contactar</a>
+    </div>
+  </div>
+
+  <!-- Terminal mejorada -->
+  <div class="terminal-wrapper">
     <div class="terminal">
       <div class="terminal-bar">
-        <div class="dot red"></div>
-        <div class="dot yellow"></div>
-        <div class="dot green"></div>
-        <div class="terminal-title">{{ profile.handle }}: ~</div>
+        <div class="window-controls">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
+        <div class="terminal-title">
+          <span class="terminal-icon">⬢</span>
+          {{ profile.handle }}@portfolio:~$
+        </div>
+        <div class="terminal-actions">
+          <span class="term-action">⌘</span>
+          <span class="term-action">⏎</span>
+        </div>
       </div>
-      <div class="terminal-body" id="term-body"></div>
+      <div class="terminal-body" id="term-body">
+        <div class="term-line">
+          <span class="term-prompt">➜</span>
+          <span class="term-command">loading portfolio...</span>
+        </div>
+        <div class="term-line">
+          <span class="term-prompt">➜</span>
+          <span class="term-command" id="typing-text"></span>
+          <span class="term-cursor">▍</span>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <section id="sobre-mi">
-    <div class="section-head">
-      <span class="section-num">01</span>
-      <h2>Sobre mí</h2>
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator">
+    <span>Desplázate</span>
+    <div class="mouse">
+      <div class="wheel"></div>
     </div>
+  </div>
+</section>
+
+<!-- ===== SOBRE MÍ - CON DISEÑO PREMIUM ===== -->
+<section id="sobre-mi" class="section-premium">
+  <div class="section-container">
+    <div class="section-head">
+      <div class="section-number">
+        <span class="num">01</span>
+        <span class="line"></span>
+      </div>
+      <div class="section-title-group">
+        <span class="section-label">Sobre mí</span>
+        <h2>Conoce al <span class="highlight">desarrollador</span></h2>
+      </div>
+    </div>
+
     <div class="about-grid">
-      <div class="about-text">
-        {% for paragraph in profile.about_paragraphs %}
-          <p>{{ paragraph | safe }}</p>
-        {% endfor %}
-        <div class="goal-card">
-          <span class="label">// objetivo actual</span>
-          <p>{{ profile.current_goal }}</p>
+      <div class="about-content">
+        <div class="about-text">
+          {% for paragraph in profile.about_paragraphs %}
+            <p class="about-paragraph">{{ paragraph | safe }}</p>
+          {% endfor %}
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-number">+3</span>
+            <span class="stat-label">Años de experiencia</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">15+</span>
+            <span class="stat-label">Proyectos completados</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Compromiso remoto</span>
+          </div>
+        </div>
+
+        <div class="goal-card premium">
+          <div class="goal-header">
+            <span class="goal-icon">🎯</span>
+            <span class="goal-label">// objetivo actual</span>
+          </div>
+          <p class="goal-text">{{ profile.current_goal }}</p>
+          <div class="goal-progress">
+            <div class="progress-bar" style="width:75%"></div>
+            <span class="progress-label">75% completado</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual">
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript</span>
+            <span class="code-copy">📋 Copiar</span>
+          </div>
+          <pre class="code-content">
+            <code>
+<span class="code-keyword">const</span> <span class="code-variable">developer</span> = {
+  <span class="code-property">name</span>: <span class="code-string">"{{ profile.name }}"</span>,
+  <span class="code-property">role</span>: <span class="code-string">"{{ profile.role }}"</span>,
+  <span class="code-property">passion</span>: <span class="code-string">"Crear experiencias web únicas"</span>,
+  <span class="code-property">stack</span>: [<span class="code-string">"Python"</span>, <span class="code-string">"JavaScript"</span>, <span class="code-string">"HTML/CSS"</span>],
+  <span class="code-property">available</span>: <span class="code-boolean">true</span>
+};
+            </code>
+          </pre>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="habilidades">
+<!-- ===== HABILIDADES - CON TARJETAS INTERACTIVAS ===== -->
+<section id="habilidades" class="section-premium">
+  <div class="section-container">
     <div class="section-head">
-      <span class="section-num">02</span>
-      <h2>Habilidades</h2>
+      <div class="section-number">
+        <span class="num">02</span>
+        <span class="line"></span>
+      </div>
+      <div class="section-title-group">
+        <span class="section-label">Habilidades</span>
+        <h2>Mi <span class="highlight">arsenal</span> técnico</h2>
+      </div>
     </div>
-    <div class="skills-grid">
+
+    <div class="skills-grid premium">
       {% for skill in skills %}
-      <div class="skill-card">
-        <div class="skill-head">
-          <span class="skill-name">{{ skill.name }}</span>
-          <span class="skill-icon">{{ skill.icon }}</span>
+      <div class="skill-card premium" data-level="{{ skill.level }}">
+        <div class="skill-header">
+          <div class="skill-icon-wrapper">
+            <span class="skill-icon">{{ skill.icon }}</span>
+          </div>
+          <div class="skill-info">
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-level-text">{{ skill.label }}</span>
+          </div>
         </div>
-        <div class="stage-track">
-          {% for i in range(3) %}
-            <div class="stage{% if i < skill.level %} filled{% endif %}"></div>
-          {% endfor %}
+        
+        <div class="skill-progress">
+          <div class="skill-track">
+            <div class="skill-fill" style="width: {{ (skill.level / 3 * 100) }}%;">
+              <span class="skill-percentage">{{ (skill.level / 3 * 100)|round|int }}%</span>
+            </div>
+          </div>
         </div>
-        <span class="stage-label">{{ skill.label }}</span>
+
+        <div class="skill-tags">
+          <span class="skill-tag">✦ {{ skill.name }}</span>
+          <span class="skill-tag">{{ 'Experto' if skill.level == 3 else 'Avanzado' if skill.level == 2 else 'Intermedio' }}</span>
+        </div>
       </div>
       {% endfor %}
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="proyectos">
+<!-- ===== PROYECTOS - CON DISEÑO DE GALERÍA ===== -->
+<section id="proyectos" class="section-premium">
+  <div class="section-container">
     <div class="section-head">
-      <span class="section-num">03</span>
-      <h2>Proyectos</h2>
+      <div class="section-number">
+        <span class="num">03</span>
+        <span class="line"></span>
+      </div>
+      <div class="section-title-group">
+        <span class="section-label">Proyectos</span>
+        <h2>Mis <span class="highlight">creaciones</span></h2>
+      </div>
     </div>
-    <div class="projects-list">
+
+    <div class="projects-grid premium">
       {% for project in projects %}
-      <div class="project-card">
-        <div class="project-top">
-          <span class="project-name">{{ project.name }}</span>
-          <span class="status {{ project.status_class }}">{{ project.status }}</span>
+      <div class="project-card premium">
+        <div class="project-header">
+          <div class="project-icon-wrapper">
+            <span class="project-icon">📁</span>
+          </div>
+          <span class="project-status {{ project.status_class }}">
+            <span class="status-indicator"></span>
+            {{ project.status }}
+          </span>
         </div>
-        <p class="project-desc">{{ project.description }}</p>
-        <div class="tag-row">
-          {% for tag in project.tags %}
-            <span class="tag">{{ tag }}</span>
-          {% endfor %}
+        
+        <div class="project-body">
+          <h3 class="project-name">{{ project.name }}</h3>
+          <p class="project-description">{{ project.description }}</p>
+          
+          <div class="project-tags">
+            {% for tag in project.tags %}
+              <span class="project-tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="project-footer">
+          <a href="#" class="project-link">
+            <span>Ver proyecto</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#" class="project-github">
+            <span>🔗</span> Código
+          </a>
         </div>
       </div>
       {% endfor %}
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contacto">
+<!-- ===== CONTACTO - CON DISEÑO NEWSLETTER ===== -->
+<section id="contacto" class="section-premium">
+  <div class="section-container">
     <div class="section-head">
-      <span class="section-num">04</span>
-      <h2>Contacto</h2>
-    </div>
-    <div class="contact-card">
-      <h3>¿Hablamos de una oportunidad remota?</h3>
-      <p>Abierto a proyectos, colaboraciones o una primera oportunidad laboral. Escríbeme o revisa mi código en GitHub.</p>
-      <div class="contact-links">
-        <a class="contact-btn" href="mailto:{{ profile.email }}">✉ {{ profile.email }}</a>
-        <a class="contact-btn" href="{{ profile.github_url }}" target="_blank" rel="noopener">⌥ github.com/{{ profile.github_user }}</a>
+      <div class="section-number">
+        <span class="num">04</span>
+        <span class="line"></span>
+      </div>
+      <div class="section-title-group">
+        <span class="section-label">Contacto</span>
+        <h2>¿Hablamos <span class="highlight">del futuro</span>?</h2>
       </div>
     </div>
-  </section>
+
+    <div class="contact-grid premium">
+      <div class="contact-card premium">
+        <div class="contact-decoration">
+          <span class="contact-emoji">✨</span>
+          <span class="contact-emoji">🚀</span>
+        </div>
+        
+        <h3 class="contact-title">Trabajemos <span class="highlight">juntos</span></h3>
+        <p class="contact-description">
+          Abierto a proyectos, colaboraciones o una primera oportunidad laboral.
+          Escríbeme o revisa mi código en GitHub.
+        </p>
+
+        <div class="contact-methods">
+          <div class="contact-method">
+            <span class="method-icon">📧</span>
+            <div>
+              <span class="method-label">Email</span>
+              <a href="mailto:{{ profile.email }}" class="method-value">{{ profile.email }}</a>
+            </div>
+          </div>
+          <div class="contact-method">
+            <span class="method-icon">🐙</span>
+            <div>
+              <span class="method-label">GitHub</span>
+              <a href="{{ profile.github_url }}" target="_blank" class="method-value">@{{ profile.github_user }}</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-actions">
+          <a href="mailto:{{ profile.email }}" class="btn-primary">
+            <span>✉ Enviar mensaje</span>
+          </a>
+          <a href="{{ profile.github_url }}" target="_blank" class="btn-secondary">
+            <span>🐙 Ver GitHub</span>
+          </a>
+        </div>
+
+        <div class="contact-social">
+          <span class="social-label">Conéctate conmigo</span>
+          <div class="social-icons">
+            <a href="#" class="social-icon">🐦</a>
+            <a href="#" class="social-icon">💼</a>
+            <a href="#" class="social-icon">📱</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-stats">
+        <div class="stats-card">
+          <span class="stats-number">24/7</span>
+          <span class="stats-label">Disponibilidad remota</span>
+        </div>
+        <div class="stats-card">
+          <span class="stats-number">🌍</span>
+          <span class="stats-label">Trabajo en cualquier zona horaria</span>
+        </div>
+        <div class="stats-card">
+          <span class="stats-number">💬</span>
+          <span class="stats-label">Respuesta en menos de 24h</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER MEJORADO ===== -->
+<footer class="footer-premium">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <span class="footer-logo">⚡</span>
+      <span class="footer-name">{{ profile.handle }}</span>
+    </div>
+    <div class="footer-links">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <div class="footer-copy">
+      <span>© 2026 {{ profile.name }}</span>
+      <span>Hecho con ❤️ y ☕</span>
+    </div>
+  </div>
+</footer>
 
 {% endblock %}
