@@ -1,13 +1,28 @@
 {
-  "name": "Portafolio-de-Alexzyz369",
+  "name": "portafolio-de-alexzyz369",
   "version": "1.0.0",
-  "description": "Portafolio de Alexzyz369 con releases automáticos",
+  "description": "Portafolio de Alexzyz369 con releases automáticos usando semantic-release",
   "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/juliancamilos86-art/Portafolio-de-Alexzyz369.git"
   },
-  "keywords": [],
+  "keywords": [
+    "portafolio",
+    "semantic-release",
+    "github-actions"
+  ],
   "author": "juliancamilos86-art",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/commit-analyzer": "^13.0.0",
+    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/github": "^10.0.0",
+    "@semantic-release/release-notes-generator": "^14.0.0",
+    "semantic-release": "^24.0.0"
+  }
 }
