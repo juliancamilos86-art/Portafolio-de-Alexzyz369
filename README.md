@@ -107,3 +107,5 @@ Este proyecto está listo para desplegarse en servicios como **Render**, **Railw
 3. Comando de build: `pip install -r requirements.txt`
 4. Comando de arranque: `gunicorn app:app` (agrega `gunicorn` a `requirements.txt` antes de desplegar).
 5. Render te dará una URL pública (`https://tu-proyecto.onrender.com`).
+
+6. 
