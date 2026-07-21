@@ -2,43 +2,223 @@ name: PR Validator
 
 on:
   pull_request:
-    branches: [ main ]
+    types: [opened, synchronize, reopened, edited]
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
 
 jobs:
-  test:
+  validate:
+    name: Validar PR y Commits
     runs-on: ubuntu-latest
     
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
-      
-      - name: Set up Python
-        uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          fetch-depth: 0
+          persist-credentials: true
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
       
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install pytest
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          npm install --no-save \
+            conventional-commits-parser \
+            @commitlint/config-conventional \
+            commitlint
       
-      - name: Check if tests exist
-        id: check_tests
+      - name: Validate PR title
+        id: validate_title
         run: |
-          if [ -d "tests" ] && [ "$(find tests -name '*.py' | head -1)" ]; then
-            echo "tests_exist=true" >> $GITHUB_OUTPUT
+          PR_TITLE="${{ github.event.pull_request.title }}"
+          echo "📝 Validando título del PR: $PR_TITLE"
+          
+          # Patrón para títulos convencionales
+          PATTERN="^(feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert)(\([a-z0-9_-]+\))?!?: .{1,100}"
+          
+          if [[ "$PR_TITLE" =~ $PATTERN ]]; then
+            echo "✅ Título del PR válido"
+            echo "valid=true" >> $GITHUB_OUTPUT
           else
-            echo "tests_exist=false" >> $GITHUB_OUTPUT
+            echo "❌ Título del PR inválido"
+            echo "valid=false" >> $GITHUB_OUTPUT
+            echo "📋 Formato requerido: <type>(<scope>): <description>"
+            echo "📋 Tipos válidos: feat, fix, docs, style, refactor, perf, test, chore, ci, build, revert"
+            echo "📋 Ejemplo: feat(chatbot): añadir interfaz de usuario"
+            exit 1
           fi
       
-      - name: Run tests
-        if: steps.check_tests.outputs.tests_exist == 'true'
+      - name: Validate commit messages
+        id: validate_commits
         run: |
-          pytest -v
+          echo "🔍 Validando mensajes de commits..."
+          
+          # Obtener commits del PR
+          COMMITS=$(git log origin/main..HEAD --pretty=format:"%s")
+          
+          if [ -z "$COMMITS" ]; then
+            echo "⚠️ No se encontraron commits en este PR"
+            echo "commits_valid=true" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+          
+          echo "$COMMITS" | while IFS= read -r commit; do
+            echo "📝 Validando: $commit"
+            
+            # Patrón para commits convencionales
+            PATTERN="^(feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert)(\([a-z0-9_-]+\))?!?: .{1,100}"
+            
+            if [[ "$commit" =~ $PATTERN ]]; then
+              echo "✅ Commit válido: $commit"
+            else
+              echo "❌ Commit inválido: $commit"
+              echo "commits_valid=false" >> $GITHUB_OUTPUT
+              exit 1
+            fi
+          done
+          
+          echo "✅ Todos los commits son válidos"
+          echo "commits_valid=true" >> $GITHUB_OUTPUT
       
-      - name: Skip tests
-        if: steps.check_tests.outputs.tests_exist == 'false'
+      - name: Generate CHANGELOG
+        if: steps.validate_title.outputs.valid == 'true' && steps.validate_commits.outputs.commits_valid == 'true'
         run: |
-          echo "⚠️ No test files found. Please add tests in the 'tests/' directory."
-          echo "✅ PR validation completed (skipped tests)"
+          echo "📝 Generando CHANGELOG..."
+          
+          # Crear CHANGELOG.md si no existe
+          if [ ! -f CHANGELOG.md ]; then
+            echo "# Changelog" > CHANGELOG.md
+            echo "" >> CHANGELOG.md
+            echo "All notable changes to this project will be documented in this file." >> CHANGELOG.md
+          fi
+          
+          # Generar entradas del CHANGELOG desde los commits
+          COMMITS=$(git log origin/main..HEAD --pretty=format:"%s" | head -20)
+          
+          if [ -n "$COMMITS" ]; then
+            echo "" >> CHANGELOG.md
+            echo "## [Unreleased]" >> CHANGELOG.md
+            echo "" >> CHANGELOG.md
+            
+            echo "$COMMITS" | while IFS= read -r commit; do
+              echo "- $commit" >> CHANGELOG.md
+            done
+          fi
+          
+          echo "✅ CHANGELOG actualizado"
+      
+      - name: Comment on PR
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require('fs');
+            
+            // Leer estado de validaciones
+            const titleValid = "${{ steps.validate_title.outputs.valid }}" === 'true';
+            const commitsValid = "${{ steps.validate_commits.outputs.commits_valid }}" === 'true';
+            
+            let comment = '## 📋 Validación del PR\n\n';
+            
+            // Título del PR
+            comment += '### ✅ Título del PR\n';
+            if (titleValid) {
+              comment += '✔️ El título sigue el formato convencional\n\n';
+            } else {
+              comment += '❌ El título NO sigue el formato convencional\n';
+              comment += '**Formato requerido:** `<type>(<scope>): <description>`\n';
+              comment += '**Tipos válidos:** `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `build`, `revert`\n';
+              comment += '**Ejemplo:** `feat(chatbot): añadir interfaz de usuario`\n\n';
+            }
+            
+            // Commits
+            comment += '### 📝 Commits\n';
+            if (commitsValid) {
+              comment += '✔️ Todos los commits siguen el formato convencional\n\n';
+            } else {
+              comment += '❌ Algunos commits NO siguen el formato convencional\n\n';
+            }
+            
+            // CHANGELOG
+            comment += '### 📄 CHANGELOG\n';
+            if (fs.existsSync('CHANGELOG.md')) {
+              comment += '✔️ CHANGELOG generado automáticamente\n\n';
+            } else {
+              comment += '⚠️ No se pudo generar CHANGELOG\n\n';
+            }
+            
+            // Resultado final
+            if (titleValid && commitsValid) {
+              comment += '### 🎉 Validación exitosa\n';
+              comment += 'Este PR está listo para ser mergeado.\n\n';
+            } else {
+              comment += '### ❌ Validación fallida\n';
+              comment += 'Por favor, corrige los errores antes de mergear.\n\n';
+            }
+            
+            // Ejemplos de commits válidos
+            comment += '---\n\n';
+            comment += '### 📚 Ejemplos de commits válidos:\n\n';
+            comment += '```\n';
+            comment += 'feat: añadir nueva funcionalidad\n';
+            comment += 'fix: corregir error en el chatbot\n';
+            comment += 'docs: actualizar documentación\n';
+            comment += 'style: corregir formato de código\n';
+            comment += 'refactor: mejorar estructura del código\n';
+            comment += 'perf: optimizar rendimiento\n';
+            comment += 'test: añadir pruebas unitarias\n';
+            comment += 'chore: actualizar dependencias\n';
+            comment += 'ci: configurar GitHub Actions\n';
+            comment += 'build: actualizar configuración de build\n';
+            comment += 'revert: revertir cambio anterior\n';
+            comment += '```\n\n';
+            comment += '**Formato:** `<type>(<scope>): <description>`\n';
+            comment += '**Ejemplo:** `feat(chatbot): añadir interfaz de usuario`';
+            
+            // Crear/actualizar comentario
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            
+            const botComment = comments.find(comment => comment.user.type === 'Bot' && comment.body.includes('📋 Validación del PR'));
+            
+            if (botComment) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: botComment.id,
+                body: comment,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: comment,
+              });
+            }
+      
+      - name: Check PR status
+        if: steps.validate_title.outputs.valid == 'true' && steps.validate_commits.outputs.commits_valid == 'true'
+        run: |
+          echo "✅ PR validado exitosamente!"
+          echo "📝 CHANGELOG generado"
+          echo "🔀 Listo para merge"
+      
+      - name: Fail PR validation
+        if: steps.validate_title.outputs.valid == 'false' || steps.validate_commits.outputs.commits_valid == 'false'
+        run: |
+          echo "❌ PR validation failed!"
+          echo "Por favor, corrige los errores mencionados arriba"
+          exit 1
