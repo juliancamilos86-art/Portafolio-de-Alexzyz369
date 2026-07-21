@@ -1,0 +1,67 @@
+  - name: Set up Node.js
+    uses: actions/setup-node@v4
+    with:
+      node-version: 18
+
+  - name: Install conventional-changelog-cli
+    run: npm install --no-save --save-dev conventional-changelog-cli
+
+  - name: Generate or update CHANGELOG.md
+    run: npx conventional-changelog -p angular -i CHANGELOG.md -s || true
+
+  - name: Commit CHANGELOG if changed
+    run: |
+      git config user.name "github-actions[bot]"
+      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      if ! git diff --quiet -- EXIT; then
+        git add CHANGELOG.md
+        git commit -m "chore(release): update CHANGELOG"
+        git push
+      fi
+    shell: bash
+
+  - name: Determine new version (patch)
+    id: ver
+    run: |
+      # Simple semver bump: usa date+sha si no quieres npm version
+      TAG="v$(date +%Y%m%d%H%M%S)"
+      echo "tag=$TAG" >> $GITHUB_OUTPUT
+
+  - name: Create Git tag
+    run: |
+      git tag ${{ steps.ver.outputs.tag }}
+      git push origin ${{ steps.ver.outputs.tag }}
+
+  - name: Create GitHub Release
+    uses: softprops/action-gh-release@v1
+    with:
+      tag_name: ${{ steps.ver.outputs.tag }}
+      name: Release ${{ steps.ver.outputs.tag }}
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  - name: Update release body with latest changelog
+    uses: actions/github-script@v7
+    with:
+      github-token: ${{ secrets.GITHUB_TOKEN }}
+      script: |
+        const tag = process.env.TAG;
+        const fs = require('fs');
+        const changelog = fs.readFileSync('CHANGELOG.md', 'utf8');
+        // Opcional: extrae solo la sección más nueva
+        const body = changelog;
+        const releases = await github.rest.repos.listReleases({
+          owner: context.repo.owner,
+          repo: context.repo.repo
+        });
+        const release = releases.data.find(r => r.tag_name === process.env.TAG);
+        if (release) {
+          await github.rest.repos.updateRelease({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            release_id: release.id,
+            body: body
+          });
+        }
+    env:
+      TAG: ${{ steps.ver.outputs.tag }}
