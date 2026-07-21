@@ -37,7 +37,7 @@
     </div>
   </div>
 
-  <!-- Terminal mejorada -->
+  <!-- ===== TERMINAL MEJORADO ===== -->
   <div class="terminal-wrapper">
     <div class="terminal">
       <div class="terminal-bar">
@@ -48,7 +48,7 @@
         </div>
         <div class="terminal-title">
           <span class="terminal-icon">⬢</span>
-          {{ profile.handle }}@portfolio:~$
+          {{ profile.handle }}@portfolio:~
         </div>
         <div class="terminal-actions">
           <span class="term-action">⌘</span>
@@ -56,15 +56,7 @@
         </div>
       </div>
       <div class="terminal-body" id="term-body">
-        <div class="term-line">
-          <span class="term-prompt">➜</span>
-          <span class="term-command">loading portfolio...</span>
-        </div>
-        <div class="term-line">
-          <span class="term-prompt">➜</span>
-          <span class="term-command" id="typing-text"></span>
-          <span class="term-cursor">▍</span>
-        </div>
+        <!-- Las líneas se generan con JavaScript -->
       </div>
     </div>
   </div>
@@ -349,5 +341,48 @@
     </div>
   </div>
 </footer>
+
+<!-- ===== TERMINAL SCRIPT ===== -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const terminalBody = document.getElementById('term-body');
+    if (!terminalBody) return;
+    
+    // Líneas del terminal
+    const lines = [
+      { text: 'system check...', color: '#6a7a9a' },
+      { text: '✓ Portfolio loaded', color: '#27c93f' },
+      { text: '{{ profile.handle }}@portfolio:~$ ', color: '#ffbd2e' }
+    ];
+    
+    // Construir terminal
+    lines.forEach((line, index) => {
+      const lineDiv = document.createElement('div');
+      lineDiv.className = 'term-line';
+      
+      const prompt = document.createElement('span');
+      prompt.className = 'term-prompt';
+      prompt.textContent = '➜';
+      
+      const command = document.createElement('span');
+      command.className = 'term-command';
+      command.textContent = line.text;
+      command.style.color = line.color;
+      
+      lineDiv.appendChild(prompt);
+      lineDiv.appendChild(command);
+      
+      // Añadir cursor al último elemento
+      if (index === lines.length - 1) {
+        const cursor = document.createElement('span');
+        cursor.className = 'term-cursor';
+        cursor.textContent = '▍';
+        lineDiv.appendChild(cursor);
+      }
+      
+      terminalBody.appendChild(lineDiv);
+    });
+  });
+</script>
 
 {% endblock %}
