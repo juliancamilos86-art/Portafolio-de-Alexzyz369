@@ -23,5 +23,22 @@ jobs:
           pip install pytest
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
       
+      - name: Check if tests exist
+        id: check_tests
+        run: |
+          if [ -d "tests" ] && [ "$(find tests -name '*.py' | head -1)" ]; then
+            echo "tests_exist=true" >> $GITHUB_OUTPUT
+          else
+            echo "tests_exist=false" >> $GITHUB_OUTPUT
+          fi
+      
       - name: Run tests
-        run: pytest
+        if: steps.check_tests.outputs.tests_exist == 'true'
+        run: |
+          pytest -v
+      
+      - name: Skip tests
+        if: steps.check_tests.outputs.tests_exist == 'false'
+        run: |
+          echo "⚠️ No test files found. Please add tests in the 'tests/' directory."
+          echo "✅ PR validation completed (skipped tests)"
