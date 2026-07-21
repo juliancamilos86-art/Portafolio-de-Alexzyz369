@@ -71,55 +71,46 @@
       <!-- Cuerpo del terminal -->
       <div class="terminal-body" id="term-body">
 
-        <!-- Línea 1: Cargando sistema -->
         <div class="term-line">
           <span class="term-prompt">➜</span>
           <span class="term-command" style="color: #6a7a9a;">system check...</span>
         </div>
 
-        <!-- Línea 2: Portfolio cargado -->
         <div class="term-line">
           <span class="term-prompt">➜</span>
           <span class="term-command" style="color: #27c93f;">✓ Portfolio loaded</span>
         </div>
 
-        <!-- Línea 3: whoami -->
         <div class="term-line">
           <span class="term-prompt">➜</span>
           <span class="term-command" style="color: #ffbd2e;">{{ profile.handle }}@portfolio:~$ whoami</span>
         </div>
 
-        <!-- Línea 4: Respuesta whoami -->
         <div class="term-line">
           <span class="term-prompt" style="visibility:hidden;">➜</span>
           <span class="term-command" style="color: #e8edf5;">{{ profile.name }} — {{ profile.role }}</span>
         </div>
 
-        <!-- Línea 5: cat objetivo.txt -->
         <div class="term-line">
           <span class="term-prompt">➜</span>
           <span class="term-command" style="color: #ffbd2e;">{{ profile.handle }}@portfolio:~$ cat objetivo.txt</span>
         </div>
 
-        <!-- Línea 6: Respuesta cat -->
         <div class="term-line">
           <span class="term-prompt" style="visibility:hidden;">➜</span>
           <span class="term-command" style="color: #e8edf5;">{{ profile.current_goal }}</span>
         </div>
 
-        <!-- Línea 7: git status -->
         <div class="term-line">
           <span class="term-prompt">➜</span>
           <span class="term-command" style="color: #ffbd2e;">{{ profile.handle }}@portfolio:~$ git status</span>
         </div>
 
-        <!-- Línea 8: Respuesta git status -->
         <div class="term-line">
           <span class="term-prompt" style="visibility:hidden;">➜</span>
           <span class="term-command" style="color: #e8edf5;">practicando con Django, commits activos en GitHub</span>
         </div>
 
-        <!-- Línea 9: Prompt final con cursor -->
         <div class="term-line">
           <span class="term-prompt">➜</span>
           <span class="term-command" style="color: #ffbd2e;">{{ profile.handle }}@portfolio:~$</span>
@@ -164,7 +155,6 @@
           {% endfor %}
         </div>
 
-        <!-- Estadísticas -->
         <div class="stats-grid">
           <div class="stat-item">
             <span class="stat-number">+3</span>
@@ -180,7 +170,6 @@
           </div>
         </div>
 
-        <!-- Tarjeta de objetivo -->
         <div class="goal-card premium">
           <div class="goal-header">
             <span class="goal-icon">🎯</span>
@@ -194,7 +183,6 @@
         </div>
       </div>
 
-      <!-- Bloque de código -->
       <div class="about-visual">
         <div class="code-block">
           <div class="code-header">
@@ -247,7 +235,7 @@
 
         <div class="skill-progress">
           <div class="skill-track">
-            <div class="skill-fill" style="width: {{ (skill.level / 3 * 100) }}%;">
+            <div class="skill-fill" style="width: {{ (skill.level / 3 * 100)|round|int }}%;">
               <span class="skill-percentage">{{ (skill.level / 3 * 100)|round|int }}%</span>
             </div>
           </div>
@@ -408,19 +396,17 @@
   </div>
 </section>
 
-<!-- ============================================================
-     FOOTER - PREMIUM
-     ============================================================ -->
+{% endblock %}
+
+{% block footer %}
 <footer class="footer-premium">
   <div class="footer-content">
 
-    <!-- Marca -->
     <div class="footer-brand">
       <span class="footer-logo">⚡</span>
       <span class="footer-name">{{ profile.handle }}</span>
     </div>
 
-    <!-- Enlaces -->
     <div class="footer-links">
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#habilidades">Habilidades</a>
@@ -428,9 +414,8 @@
       <a href="#contacto">Contacto</a>
     </div>
 
-    <!-- Créditos -->
     <div class="footer-copy">
-      <span>© 2026 {{ profile.name }}</span>
+      <span>© {{ profile.year }} {{ profile.name }}</span>
       <span class="footer-divider">•</span>
       <span>Hecho con ❤️ y ☕</span>
       <span class="footer-divider">•</span>
@@ -439,5 +424,6 @@
 
   </div>
 </footer>
-
 {% endblock %}
+
+{% block extra_scripts %}{% endblock %}
