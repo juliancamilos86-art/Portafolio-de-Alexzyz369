@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+  <section class="hero" style="border-top:none;">
+    <div class="eyebrow">{{ profile.availability }}</div>
+    <h1>{{ profile.headline }}</h1>
+    <p class="lead">{{ profile.lead }}</p>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+        <div class="terminal-title">{{ profile.handle }}: ~</div>
+      </div>
+      <div class="terminal-body" id="term-body"></div>
+    </div>
+  </section>
+
+  <section id="sobre-mi">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Sobre mí</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        {% for paragraph in profile.about_paragraphs %}
+          <p>{{ paragraph | safe }}</p>
+        {% endfor %}
+        <div class="goal-card">
+          <span class="label">// objetivo actual</span>
+          <p>{{ profile.current_goal }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Habilidades</h2>
+    </div>
+    <div class="skills-grid">
+      {% for skill in skills %}
+      <div class="skill-card">
+        <div class="skill-head">
+          <span class="skill-name">{{ skill.name }}</span>
+          <span class="skill-icon">{{ skill.icon }}</span>
+        </div>
+        <div class="stage-track">
+          {% for i in range(3) %}
+            <div class="stage{% if i < skill.level %} filled{% endif %}"></div>
+          {% endfor %}
+        </div>
+        <span class="stage-label">{{ skill.label }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Proyectos</h2>
+    </div>
+    <div class="projects-list">
+      {% for project in projects %}
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-name">{{ project.name }}</span>
+          <span class="status {{ project.status_class }}">{{ project.status }}</span>
+        </div>
+        <p class="project-desc">{{ project.description }}</p>
+        <div class="tag-row">
+          {% for tag in project.tags %}
+            <span class="tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Contacto</h2>
+    </div>
+    <div class="contact-card">
+      <h3>¿Hablamos de una oportunidad remota?</h3>
+      <p>Abierto a proyectos, colaboraciones o una primera oportunidad laboral. Escríbeme o revisa mi código en GitHub.</p>
+      <div class="contact-links">
+        <a class="contact-btn" href="mailto:{{ profile.email }}">✉ {{ profile.email }}</a>
+        <a class="contact-btn" href="{{ profile.github_url }}" target="_blank" rel="noopener">⌥ github.com/{{ profile.github_user }}</a>
+      </div>
+    </div>
+  </section>
+
+{% endblock %}

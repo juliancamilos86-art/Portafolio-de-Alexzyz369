@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ profile.name }} — Portafolio{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">{{ profile.handle.split('@')[0] }}<span>@</span>portfolio</div>
+    <div class="nav-links">
+      <a href="#sobre-mi">sobre_mi</a>
+      <a href="#habilidades">habilidades</a>
+      <a href="#proyectos">proyectos</a>
+      <a href="#contacto">contacto</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <span>&gt;</span> hecho con constancia por {{ profile.name }} — {{ profile.year }}
+</footer>
+
+<script>
+  const TERMINAL_LINES = {{ terminal_lines | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/terminal.js') }}"></script>
+</body>
+</html>
