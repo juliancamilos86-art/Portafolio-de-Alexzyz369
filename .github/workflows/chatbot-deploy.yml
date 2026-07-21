@@ -1,0 +1,64 @@
+name: Deploy Chatbot
+
+on:
+  push:
+    branches:
+      - main
+      - feature/chatbot-workflow
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      
+      - name: Install dependencies
+        run: |
+          npm install --no-save \
+            @actions/checkout \
+            @actions/core
+      
+      - name: Build chatbot
+        run: |
+          echo "🚀 Construyendo chatbot estilo Netflix..."
+          mkdir -p dist
+          if [ -f index.html ]; then cp index.html dist/; fi
+          if [ -f style.css ]; then cp style.css dist/; fi
+          if [ -f script.js ]; then cp script.js dist/; fi
+          echo "✅ Chatbot construido exitosamente"
+          ls -la dist/
+      
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          enable_jekyll: false
+          allow_empty_commit: true
+      
+      - name: Create release
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "✅ Chatbot desplegado en: https://juliancamilos86-art.github.io/Portafolio-de-Alexzyz369/"
+      
+      - name: Send notification
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "🎉 Chatbot deployado exitosamente!"
+          echo "📦 URL: https://juliancamilos86-art.github.io/Portafolio-de-Alexzyz369/"
