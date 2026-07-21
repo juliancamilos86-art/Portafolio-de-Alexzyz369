@@ -1,0 +1,13 @@
+{
+  "name": "mi-proyecto",
+  "version": "1.0.0",
+  "description": "Proyecto con releases automáticos usando semantic-release",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/juliancamilos86-art/tu-repo.git"
+  },
+  "keywords": [],
+  "author": "juliancamilos86-art",
+  "license": "MIT"
+}
