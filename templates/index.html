@@ -2,8 +2,11 @@
 
 {% block content %}
 
-<!-- ===== HERO SECTION - CINEMÁTICO ===== -->
+<!-- ============================================================
+     HERO SECTION - CINEMÁTICO
+     ============================================================ -->
 <section class="hero" style="border-top:none; position:relative; overflow:hidden;">
+
   <!-- Fondo animado -->
   <div class="hero-bg">
     <div class="gradient-orb"></div>
@@ -12,6 +15,7 @@
   </div>
 
   <div class="hero-content">
+    <!-- Badges -->
     <div class="badge-group">
       <span class="badge pulse">
         <span class="status-dot"></span>
@@ -22,29 +26,37 @@
       </span>
     </div>
 
+    <!-- Título principal -->
     <h1 class="hero-title">
       <span class="highlight-gradient">{{ profile.headline }}</span>
     </h1>
-    
+
+    <!-- Descripción -->
     <p class="hero-lead">{{ profile.lead }}</p>
 
+    <!-- Botones de acción -->
     <div class="hero-actions">
       <a href="#proyectos" class="btn-primary">
         <span>Ver proyectos</span>
-        <svg class="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <svg class="arrow-icon" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </a>
       <a href="#contacto" class="btn-secondary">Contactar</a>
     </div>
   </div>
 
-  <!-- ===== TERMINAL MEJORADO ===== -->
+  <!-- ==========================================================
+       TERMINAL - PROFESIONAL
+       ========================================================== -->
   <div class="terminal-wrapper">
     <div class="terminal">
+      <!-- Barra superior -->
       <div class="terminal-bar">
         <div class="window-controls">
-          <div class="dot red"></div>
-          <div class="dot yellow"></div>
-          <div class="dot green"></div>
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
         </div>
         <div class="terminal-title">
           <span class="terminal-icon">⬢</span>
@@ -55,22 +67,82 @@
           <span class="term-action">⏎</span>
         </div>
       </div>
+
+      <!-- Cuerpo del terminal -->
       <div class="terminal-body" id="term-body">
-        <!-- Las líneas se generan con JavaScript -->
+
+        <!-- Línea 1: Cargando sistema -->
+        <div class="term-line">
+          <span class="term-prompt">➜</span>
+          <span class="term-command" style="color: #6a7a9a;">system check...</span>
+        </div>
+
+        <!-- Línea 2: Portfolio cargado -->
+        <div class="term-line">
+          <span class="term-prompt">➜</span>
+          <span class="term-command" style="color: #27c93f;">✓ Portfolio loaded</span>
+        </div>
+
+        <!-- Línea 3: whoami -->
+        <div class="term-line">
+          <span class="term-prompt">➜</span>
+          <span class="term-command" style="color: #ffbd2e;">{{ profile.handle }}@portfolio:~$ whoami</span>
+        </div>
+
+        <!-- Línea 4: Respuesta whoami -->
+        <div class="term-line">
+          <span class="term-prompt" style="visibility:hidden;">➜</span>
+          <span class="term-command" style="color: #e8edf5;">{{ profile.name }} — {{ profile.role }}</span>
+        </div>
+
+        <!-- Línea 5: cat objetivo.txt -->
+        <div class="term-line">
+          <span class="term-prompt">➜</span>
+          <span class="term-command" style="color: #ffbd2e;">{{ profile.handle }}@portfolio:~$ cat objetivo.txt</span>
+        </div>
+
+        <!-- Línea 6: Respuesta cat -->
+        <div class="term-line">
+          <span class="term-prompt" style="visibility:hidden;">➜</span>
+          <span class="term-command" style="color: #e8edf5;">{{ profile.current_goal }}</span>
+        </div>
+
+        <!-- Línea 7: git status -->
+        <div class="term-line">
+          <span class="term-prompt">➜</span>
+          <span class="term-command" style="color: #ffbd2e;">{{ profile.handle }}@portfolio:~$ git status</span>
+        </div>
+
+        <!-- Línea 8: Respuesta git status -->
+        <div class="term-line">
+          <span class="term-prompt" style="visibility:hidden;">➜</span>
+          <span class="term-command" style="color: #e8edf5;">practicando con Django, commits activos en GitHub</span>
+        </div>
+
+        <!-- Línea 9: Prompt final con cursor -->
+        <div class="term-line">
+          <span class="term-prompt">➜</span>
+          <span class="term-command" style="color: #ffbd2e;">{{ profile.handle }}@portfolio:~$</span>
+          <span class="term-cursor">▍</span>
+        </div>
+
       </div>
     </div>
   </div>
 
-  <!-- Scroll indicator -->
+  <!-- Indicador de scroll -->
   <div class="scroll-indicator">
-    <span>Desplázate</span>
-    <div class="mouse">
-      <div class="wheel"></div>
+    <span class="scroll-label">Desplázate</span>
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
     </div>
   </div>
+
 </section>
 
-<!-- ===== SOBRE MÍ ===== -->
+<!-- ============================================================
+     SECCIÓN: SOBRE MÍ
+     ============================================================ -->
 <section id="sobre-mi" class="section-premium">
   <div class="section-container">
     <div class="section-head">
@@ -92,6 +164,7 @@
           {% endfor %}
         </div>
 
+        <!-- Estadísticas -->
         <div class="stats-grid">
           <div class="stat-item">
             <span class="stat-number">+3</span>
@@ -107,6 +180,7 @@
           </div>
         </div>
 
+        <!-- Tarjeta de objetivo -->
         <div class="goal-card premium">
           <div class="goal-header">
             <span class="goal-icon">🎯</span>
@@ -114,20 +188,20 @@
           </div>
           <p class="goal-text">{{ profile.current_goal }}</p>
           <div class="goal-progress">
-            <div class="progress-bar" style="width:75%"></div>
+            <div class="progress-bar" style="--progress:75%;"></div>
             <span class="progress-label">75% completado</span>
           </div>
         </div>
       </div>
 
+      <!-- Bloque de código -->
       <div class="about-visual">
         <div class="code-block">
           <div class="code-header">
             <span class="code-lang">JavaScript</span>
             <span class="code-copy">📋 Copiar</span>
           </div>
-          <pre class="code-content">
-            <code>
+          <pre class="code-content"><code>
 <span class="code-keyword">const</span> <span class="code-variable">developer</span> = {
   <span class="code-property">name</span>: <span class="code-string">"{{ profile.name }}"</span>,
   <span class="code-property">role</span>: <span class="code-string">"{{ profile.role }}"</span>,
@@ -135,15 +209,16 @@
   <span class="code-property">stack</span>: [<span class="code-string">"Python"</span>, <span class="code-string">"JavaScript"</span>, <span class="code-string">"HTML/CSS"</span>],
   <span class="code-property">available</span>: <span class="code-boolean">true</span>
 };
-            </code>
-          </pre>
+          </code></pre>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== HABILIDADES ===== -->
+<!-- ============================================================
+     SECCIÓN: HABILIDADES
+     ============================================================ -->
 <section id="habilidades" class="section-premium">
   <div class="section-container">
     <div class="section-head">
@@ -169,7 +244,7 @@
             <span class="skill-level-text">{{ skill.label }}</span>
           </div>
         </div>
-        
+
         <div class="skill-progress">
           <div class="skill-track">
             <div class="skill-fill" style="width: {{ (skill.level / 3 * 100) }}%;">
@@ -180,7 +255,12 @@
 
         <div class="skill-tags">
           <span class="skill-tag">✦ {{ skill.name }}</span>
-          <span class="skill-tag">{{ 'Experto' if skill.level == 3 else 'Avanzado' if skill.level == 2 else 'Intermedio' }}</span>
+          <span class="skill-tag">
+            {% if skill.level == 3 %}Experto
+            {% elif skill.level == 2 %}Avanzado
+            {% else %}Intermedio
+            {% endif %}
+          </span>
         </div>
       </div>
       {% endfor %}
@@ -188,7 +268,9 @@
   </div>
 </section>
 
-<!-- ===== PROYECTOS ===== -->
+<!-- ============================================================
+     SECCIÓN: PROYECTOS
+     ============================================================ -->
 <section id="proyectos" class="section-premium">
   <div class="section-container">
     <div class="section-head">
@@ -214,11 +296,11 @@
             {{ project.status }}
           </span>
         </div>
-        
+
         <div class="project-body">
           <h3 class="project-name">{{ project.name }}</h3>
           <p class="project-description">{{ project.description }}</p>
-          
+
           <div class="project-tags">
             {% for tag in project.tags %}
               <span class="project-tag">{{ tag }}</span>
@@ -229,7 +311,9 @@
         <div class="project-footer">
           <a href="#" class="project-link">
             <span>Ver proyecto</span>
-            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <svg viewBox="0 0 24 24">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </a>
           <a href="#" class="project-github">
             <span>🔗</span> Código
@@ -241,7 +325,9 @@
   </div>
 </section>
 
-<!-- ===== CONTACTO ===== -->
+<!-- ============================================================
+     SECCIÓN: CONTACTO
+     ============================================================ -->
 <section id="contacto" class="section-premium">
   <div class="section-container">
     <div class="section-head">
@@ -261,7 +347,7 @@
           <span class="contact-emoji">✨</span>
           <span class="contact-emoji">🚀</span>
         </div>
-        
+
         <h3 class="contact-title">Trabajemos <span class="highlight">juntos</span></h3>
         <p class="contact-description">
           Abierto a proyectos, colaboraciones o una primera oportunidad laboral.
@@ -297,9 +383,9 @@
         <div class="contact-social">
           <span class="social-label">Conéctate conmigo</span>
           <div class="social-icons">
-            <a href="#" class="social-icon">🐦</a>
-            <a href="#" class="social-icon">💼</a>
-            <a href="#" class="social-icon">📱</a>
+            <a href="#" class="social-icon" aria-label="Twitter">🐦</a>
+            <a href="#" class="social-icon" aria-label="LinkedIn">💼</a>
+            <a href="#" class="social-icon" aria-label="YouTube">📱</a>
           </div>
         </div>
       </div>
@@ -322,67 +408,36 @@
   </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
+<!-- ============================================================
+     FOOTER - PREMIUM
+     ============================================================ -->
 <footer class="footer-premium">
   <div class="footer-content">
+
+    <!-- Marca -->
     <div class="footer-brand">
       <span class="footer-logo">⚡</span>
       <span class="footer-name">{{ profile.handle }}</span>
     </div>
+
+    <!-- Enlaces -->
     <div class="footer-links">
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#habilidades">Habilidades</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#contacto">Contacto</a>
     </div>
+
+    <!-- Créditos -->
     <div class="footer-copy">
       <span>© 2026 {{ profile.name }}</span>
+      <span class="footer-divider">•</span>
       <span>Hecho con ❤️ y ☕</span>
+      <span class="footer-divider">•</span>
+      <span class="footer-motto">hecho con constancia por {{ profile.name }}</span>
     </div>
+
   </div>
 </footer>
-
-<!-- ===== TERMINAL SCRIPT ===== -->
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const terminalBody = document.getElementById('term-body');
-    if (!terminalBody) return;
-    
-    // Líneas del terminal
-    const lines = [
-      { text: 'system check...', color: '#6a7a9a' },
-      { text: '✓ Portfolio loaded', color: '#27c93f' },
-      { text: '{{ profile.handle }}@portfolio:~$ ', color: '#ffbd2e' }
-    ];
-    
-    // Construir terminal
-    lines.forEach((line, index) => {
-      const lineDiv = document.createElement('div');
-      lineDiv.className = 'term-line';
-      
-      const prompt = document.createElement('span');
-      prompt.className = 'term-prompt';
-      prompt.textContent = '➜';
-      
-      const command = document.createElement('span');
-      command.className = 'term-command';
-      command.textContent = line.text;
-      command.style.color = line.color;
-      
-      lineDiv.appendChild(prompt);
-      lineDiv.appendChild(command);
-      
-      // Añadir cursor al último elemento
-      if (index === lines.length - 1) {
-        const cursor = document.createElement('span');
-        cursor.className = 'term-cursor';
-        cursor.textContent = '▍';
-        lineDiv.appendChild(cursor);
-      }
-      
-      terminalBody.appendChild(lineDiv);
-    });
-  });
-</script>
 
 {% endblock %}
