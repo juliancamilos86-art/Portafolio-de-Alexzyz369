@@ -42,8 +42,8 @@ jobs:
           PR_TITLE="${{ github.event.pull_request.title }}"
           echo "📝 Validando título del PR: $PR_TITLE"
           
-          # Patrón para títulos convencionales
-          PATTERN="^(feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert)(\([a-z0-9_-]+\))?!?: .{1,100}"
+          # Patrón para títulos convencionales (permite Merge)
+          PATTERN="^(Merge|feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert)(\([a-z0-9_-]+\))?!?: .{1,100}"
           
           if [[ "$PR_TITLE" =~ $PATTERN ]]; then
             echo "✅ Título del PR válido"
@@ -62,8 +62,8 @@ jobs:
         run: |
           echo "🔍 Validando mensajes de commits..."
           
-          # Obtener commits del PR
-          COMMITS=$(git log origin/main..HEAD --pretty=format:"%s")
+          # Obtener commits del PR (excluyendo merges)
+          COMMITS=$(git log origin/main..HEAD --pretty=format:"%s" --no-merges)
           
           if [ -z "$COMMITS" ]; then
             echo "⚠️ No se encontraron commits en este PR"
@@ -74,8 +74,8 @@ jobs:
           echo "$COMMITS" | while IFS= read -r commit; do
             echo "📝 Validando: $commit"
             
-            # Patrón para commits convencionales
-            PATTERN="^(feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert)(\([a-z0-9_-]+\))?!?: .{1,100}"
+            # Patrón para commits convencionales (permite Merge y WIP)
+            PATTERN="^(Merge|WIP|feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert)(\([a-z0-9_-]+\))?!?: .{1,100}"
             
             if [[ "$commit" =~ $PATTERN ]]; then
               echo "✅ Commit válido: $commit"
@@ -101,8 +101,8 @@ jobs:
             echo "All notable changes to this project will be documented in this file." >> CHANGELOG.md
           fi
           
-          # Generar entradas del CHANGELOG desde los commits
-          COMMITS=$(git log origin/main..HEAD --pretty=format:"%s" | head -20)
+          # Generar entradas del CHANGELOG desde los commits (excluyendo merges)
+          COMMITS=$(git log origin/main..HEAD --pretty=format:"%s" --no-merges | head -20)
           
           if [ -n "$COMMITS" ]; then
             echo "" >> CHANGELOG.md
