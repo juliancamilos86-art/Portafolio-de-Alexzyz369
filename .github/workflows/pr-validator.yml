@@ -1,0 +1,44 @@
+name: PR Validator
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+      
+      - name: Check if tests exist
+        id: check_tests
+        run: |
+          if [ -d "tests" ] && [ "$(find tests -name '*.py' | head -1)" ]; then
+            echo "tests_exist=true" >> $GITHUB_OUTPUT
+          else
+            echo "tests_exist=false" >> $GITHUB_OUTPUT
+          fi
+      
+      - name: Run tests
+        if: steps.check_tests.outputs.tests_exist == 'true'
+        run: |
+          pytest -v
+      
+      - name: Skip tests
+        if: steps.check_tests.outputs.tests_exist == 'false'
+        run: |
+          echo "⚠️ No test files found. Please add tests in the 'tests/' directory."
+          echo "✅ PR validation completed (skipped tests)"
