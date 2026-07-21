@@ -1,0 +1,68 @@
+name: Deploy Chatbot
+
+on:
+  push:
+    branches:
+      - main
+      - feature/chatbot-workflow
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Build chatbot
+        run: |
+          echo "🚀 Construyendo chatbot estilo Netflix..."
+          mkdir -p dist
+          
+          # Copiar archivos si existen
+          if [ -f index.html ]; then 
+            cp index.html dist/ 
+            echo "✅ index.html copiado"
+          else 
+            echo "⚠️ index.html no encontrado"
+          fi
+          
+          if [ -f style.css ]; then 
+            cp style.css dist/ 
+            echo "✅ style.css copiado"
+          else 
+            echo "⚠️ style.css no encontrado"
+          fi
+          
+          if [ -f script.js ]; then 
+            cp script.js dist/ 
+            echo "✅ script.js copiado"
+          else 
+            echo "⚠️ script.js no encontrado"
+          fi
+          
+          echo "📁 Contenido de dist:"
+          ls -la dist/
+      
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          enable_jekyll: false
+          allow_empty_commit: true
+      
+      - name: Get deployment URL
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "🎉 Chatbot desplegado exitosamente!"
+          echo "📦 URL: https://juliancamilos86-art.github.io/Portafolio-de-Alexzyz369/"
