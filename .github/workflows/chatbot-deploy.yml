@@ -22,25 +22,34 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
       
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      
-      - name: Install dependencies
-        run: |
-          npm install --no-save \
-            @actions/checkout \
-            @actions/core
-      
       - name: Build chatbot
         run: |
           echo "🚀 Construyendo chatbot estilo Netflix..."
           mkdir -p dist
-          if [ -f index.html ]; then cp index.html dist/; fi
-          if [ -f style.css ]; then cp style.css dist/; fi
-          if [ -f script.js ]; then cp script.js dist/; fi
-          echo "✅ Chatbot construido exitosamente"
+          
+          # Copiar archivos si existen
+          if [ -f index.html ]; then 
+            cp index.html dist/ 
+            echo "✅ index.html copiado"
+          else 
+            echo "⚠️ index.html no encontrado"
+          fi
+          
+          if [ -f style.css ]; then 
+            cp style.css dist/ 
+            echo "✅ style.css copiado"
+          else 
+            echo "⚠️ style.css no encontrado"
+          fi
+          
+          if [ -f script.js ]; then 
+            cp script.js dist/ 
+            echo "✅ script.js copiado"
+          else 
+            echo "⚠️ script.js no encontrado"
+          fi
+          
+          echo "📁 Contenido de dist:"
           ls -la dist/
       
       - name: Deploy to GitHub Pages
@@ -52,13 +61,8 @@ jobs:
           enable_jekyll: false
           allow_empty_commit: true
       
-      - name: Create release
+      - name: Get deployment URL
         if: github.ref == 'refs/heads/main'
         run: |
-          echo "✅ Chatbot desplegado en: https://juliancamilos86-art.github.io/Portafolio-de-Alexzyz369/"
-      
-      - name: Send notification
-        if: github.ref == 'refs/heads/main'
-        run: |
-          echo "🎉 Chatbot deployado exitosamente!"
+          echo "🎉 Chatbot desplegado exitosamente!"
           echo "📦 URL: https://juliancamilos86-art.github.io/Portafolio-de-Alexzyz369/"
